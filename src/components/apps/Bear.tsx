@@ -87,13 +87,13 @@ const Middlebar = ({ items, cur, setContent }: MiddlebarProps) => {
       {items.map((item: BearMdData, index: number) => (
         <li
           key={`bear-midbar-${item.id}`}
-          className={`h-24 flex flex-col cursor-default border-l-2 ${cur === index
+          className={`min-h-24 shrink-0 flex flex-col cursor-default border-l-2 ${cur === index
               ? "border-red-500 bg-white dark:bg-gray-900"
               : "border-transparent bg-transparent"
             } hover:(bg-white dark:bg-gray-900)`}
           onClick={() => setContent(item.id, item.file, index)}
         >
-          <div className="h-8 mt-3 hstack">
+          <div className="min-h-8 mt-3 hstack">
             <div className="-mt-1 w-10 vstack text-c-500">
               <span className={item.icon} />
             </div>
@@ -111,7 +111,7 @@ const Middlebar = ({ items, cur, setContent }: MiddlebarProps) => {
               )}
             </span>
           </div>
-          <div className="flex-1 ml-10" p="b-2 r-1" text="sm c-500" border="b c-300">
+          <div className="ml-10 pb-3 pr-2" text="sm c-500" border="b c-300">
             {item.excerpt}
           </div>
         </li>
