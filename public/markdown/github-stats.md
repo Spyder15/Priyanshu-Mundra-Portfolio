@@ -1,7 +1,9 @@
-# Github Stats
+# GitHub Stats
 
-My GitHub stats (powered by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats)):
+My GitHub activity, calculated from Priyanshu Mundra's public repositories:
 
-[![github stats](https://github-readme-stats.vercel.app/api?username=Spyder15&show_icons=true&hide_title=true&hide_border=true)](https://spyder15.github.io/Priyanshu-Mundra-Portfolio)
+![GitHub stats](/images/github-stats.svg)
 
-[![top langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Spyder15&layout=compact&hide_border=true)](https://spyder15.github.io/Priyanshu-Mundra-Portfolio)
+![Top languages](/images/github-languages.svg)
+
+[Open @Spyder15 on GitHub](https://github.com/Spyder15)
