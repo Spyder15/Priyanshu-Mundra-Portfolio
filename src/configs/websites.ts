@@ -2,7 +2,7 @@ import type { WebsitesData } from "~/types";
 
 const websites: WebsitesData = {
   favorites: {
-    title: "Priyanshu's Links",
+    title: "Priyanshu Links",
     sites: [
       {
         id: "my-email",
@@ -21,6 +21,12 @@ const websites: WebsitesData = {
         title: "Linkedin",
         img: "img/sites/linkedin.svg",
         link: "https://www.linkedin.com/in/priyanshu-mundra",
+      },
+      {
+        id: "my-spotify",
+        title: "Spotify",
+        img: "img/icons/spotify.png",
+        link: "https://open.spotify.com/user/31ekifty7gyu6twbnfdk7t3a2gqq",
       },
       {
         id: "my-resume",

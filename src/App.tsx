@@ -648,7 +648,7 @@ function Composer({ value, disabled, expanded, onChange, onSubmit, onEngage, inp
   }
 
   return (
-    <form className="composer" onSubmit={submit} aria-label="Ask Priyanshu's portfolio">
+    <form className="composer" onSubmit={submit} aria-label="Ask Priyanshu portfolio">
       <label className="visually-hidden" htmlFor="question-input">Ask about Priyanshu</label>
       {!expanded && (
         <button

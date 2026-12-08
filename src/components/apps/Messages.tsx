@@ -61,7 +61,7 @@ const CONVERSATIONS: Conversation[] = [
     id: "4",
     name: "GitHub Notifications",
     avatar: "🐙",
-    preview: "New star on Priyanshu's portfolio!",
+    preview: "New star on Priyanshu portfolio!",
     time: "3h",
     messages: [
       { id: "1", text: "⭐ Spyder15/Priyanshu-Mundra-Portfolio received a new star!", from: "them", time: "7:00 AM" },

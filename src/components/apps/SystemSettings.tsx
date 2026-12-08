@@ -251,7 +251,7 @@ const GeneralPanel = () => {
       <SectionTitle>Sharing</SectionTitle>
       <Card>
         <Row label="Computer Name">
-          <span style={{ fontSize: "12px", color: dark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)" }}>Priyanshu's MacBook Pro</span>
+          <span style={{ fontSize: "12px", color: dark ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)" }}>Priyanshu MacBook Pro</span>
         </Row>
       </Card>
     </div>

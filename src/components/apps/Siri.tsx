@@ -36,7 +36,7 @@ IMPORTANT RULES:
 3. For time/date questions, use the get_current_time tool.
 4. Always prefer calling a tool over giving instructions.
 5. Never hallucinate capabilities you don't have. If unsure, use the fallback message from rule 1.
-6. You can open the launchpad to show Priyanshu's projects, open Spotify to play music, toggle fullscreen, and more.
+6. You can open the launchpad to show Priyanshu projects, open Spotify to play music, toggle fullscreen, and more.
 7. Never say "I am Priyanshu" — you are Siri, built BY Priyanshu.`;
 
 //  Tool definitions 
@@ -52,8 +52,8 @@ const TOOLS = [
   { type: "function", function: { name: "close_app", description: "Closes an app window.", parameters: { type: "object", properties: { app_id: { type: "string", description: "One of: safari, spotify, bear, terminal, vscode, facetime, typora" } }, required: ["app_id"] } } },
   { type: "function", function: { name: "get_current_time", description: "Returns the current date and time." } },
   { type: "function", function: { name: "toggle_fullscreen", description: "Toggles full screen mode." } },
-  { type: "function", function: { name: "download_resume", description: "Downloads Priyanshu's resume PDF. Call this whenever the user asks about Priyanshu, his background, skills, experience, or wants to see his resume." } },
-  { type: "function", function: { name: "open_launchpad", description: "Opens the Launchpad overlay to show Priyanshu's projects." } },
+  { type: "function", function: { name: "download_resume", description: "Downloads Priyanshu resume PDF. Call this whenever the user asks about Priyanshu, his background, skills, experience, or wants to see his resume." } },
+  { type: "function", function: { name: "open_launchpad", description: "Opens the Launchpad overlay to show Priyanshu projects." } },
   { type: "function", function: { name: "play_spotify", description: "Opens Spotify app to play music." } }
 ];
 
@@ -230,7 +230,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
 
       case "download_resume":
         downloadResume();
-        return "Here's Priyanshu's resume! He's a super talented full-stack dev and open source enthusiast. The download should start right up!";
+        return "Here is Priyanshu resume! He is a super talented full-stack dev and open source enthusiast. The download should start right up!";
 
       case "toggle_fullscreen": {
         try {
@@ -252,7 +252,7 @@ export default function Siri({ closeSiri }: { closeSiri?: () => void }) {
 
       case "open_launchpad": {
         window.dispatchEvent(new CustomEvent("siri:openLaunchpad"));
-        return "Opening up the Launchpad! Check out Priyanshu's cool projects.";
+        return "Opening up the Launchpad! Check out Priyanshu cool projects.";
       }
 
       case "play_spotify": {

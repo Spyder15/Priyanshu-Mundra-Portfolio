@@ -40,7 +40,7 @@ Feel free to reach out for collaborations, projects, or professional opportuniti
 - **Email:** [mundrapriyांशु15@gmail.com](mailto:mundrapriyांशु15@gmail.com)
 - **GitHub:** [@Spyder15](https://github.com/Spyder15)
 - **LinkedIn:** [Priyanshu Mundra](https://www.linkedin.com/in/priyanshu-mundra)
-- **Portfolio:** [Priyanshu's Portfolio](https://spyder15.github.io/Priyanshu-Mundra-Portfolio)
+- **Portfolio:** [Priyanshu Portfolio](https://priyanshu-mundra-portfolio.vercel.app)
 
 ---
 

@@ -31,7 +31,7 @@ const MESSAGES: MailMessage[] = [
     fromEmail: "noreply@vercel.com",
     subject: "Portfolio workspace updated",
     preview: "Your interactive portfolio workspace is ready to explore.",
-    body: "Your interactive portfolio workspace is ready to explore.\n\nOpen Finder, Terminal, Launchpad and the project apps to browse Priyanshu's work.",
+    body: "Your interactive portfolio workspace is ready to explore.\n\nOpen Finder, Terminal, Launchpad and the project apps to browse Priyanshu work.",
     time: "10:38 AM",
     unread: true,
     avatar: "▲",
