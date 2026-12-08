@@ -39,7 +39,7 @@ export default function Login(props: MacActions) {
     <div
       className="size-full login text-center relative overflow-hidden"
       style={{
-        background: `url(${
+        background: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${
           dark ? activeWallpaper.night : activeWallpaper.day
         }) center/cover no-repeat`,
       }}
@@ -51,7 +51,7 @@ export default function Login(props: MacActions) {
             key="login-panel"
             className="size-full absolute inset-0"
             style={{
-              backgroundColor: 'rgba(0,0,0,0.15)',
+              backgroundColor: 'rgba(0,0,0,0.22)',
               backdropFilter: 'blur(60px) saturate(200%)',
               WebkitBackdropFilter: 'blur(60px) saturate(200%)',
             }}
