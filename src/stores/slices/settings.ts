@@ -31,10 +31,10 @@ export interface WallpaperSet {
 export const wallpaperSets: WallpaperSet[] = [
   {
     id: "tahoe",
-    name: "macOS Tahoe",
-    day: "wallpapers/DefaultAerial_Tahoe_Beach.jpg",
-    night: "wallpapers/DefaultAerial_Tahoe_Beach.jpg",
-    thumbnail: "wallpapers/DefaultAerial_Tahoe_Beach.jpg",
+    name: "Priyanshu",
+    day: "images/priyanshu-photo.jpg",
+    night: "images/priyanshu-photo.jpg",
+    thumbnail: "images/priyanshu-photo.jpg",
   },
   {
     id: "tahoe-light",
