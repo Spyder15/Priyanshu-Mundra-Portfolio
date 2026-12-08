@@ -60,6 +60,16 @@ export default function App() {
   const [booting, setBooting] = useState<boolean>(false);
   const [restart, setRestart] = useState<boolean>(false);
   const [sleep, setSleep] = useState<boolean>(false);
+  const [initialApp, setInitialApp] = useState<string | null>(null);
+
+  const openOnUnlock = (appId: string): void => {
+    setInitialApp(appId);
+    setLogin(true);
+  };
+
+  const clearInitialApp = (): void => {
+    setInitialApp(null);
+  };
 
   const { winWidth } = useWindowSize();
   const isMobile = winWidth < 768;
@@ -164,6 +174,8 @@ export default function App() {
                 shutMac={shutMac}
                 sleepMac={sleepMac}
                 restartMac={restartMac}
+                initialApp={initialApp}
+                clearInitialApp={clearInitialApp}
               />
             ) : (
               <Desktop
@@ -171,6 +183,8 @@ export default function App() {
                 shutMac={shutMac}
                 sleepMac={sleepMac}
                 restartMac={restartMac}
+                initialApp={initialApp}
+                clearInitialApp={clearInitialApp}
               />
             )}
           </motion.div>
@@ -190,6 +204,7 @@ export default function App() {
               shutMac={shutMac}
               sleepMac={sleepMac}
               restartMac={restartMac}
+              openOnUnlock={openOnUnlock}
             />
           </motion.div>
         )}

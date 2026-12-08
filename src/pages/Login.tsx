@@ -294,22 +294,38 @@ export default function Login(props: MacActions) {
                   label: 'MEET PRIYANSHU',
                   title: 'A little introduction.',
                   description: 'Full Stack & AI Engineer building practical products and intelligent systems.',
+                  appId: 'bear',
                 },
                 {
                   icon: 'i-ph:folder-open',
                   label: 'SELECTED WORK',
                   title: 'Projects worth exploring.',
                   description: 'Browse Priyanshu projects, GitHub work, and experiments through the portfolio.',
+                  appId: 'finder',
                 },
                 {
                   icon: 'i-ph:envelope-simple',
                   label: 'CONTACT',
                   title: 'Let’s build something meaningful.',
                   description: 'Find the resume, GitHub, LinkedIn, and Spotify links inside.',
+                  appId: 'mail',
                 },
               ].map((item) => (
                 <div
                   key={item.label}
+                  role="button"
+                  tabIndex={0}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    props.openOnUnlock?.(item.appId);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      props.openOnUnlock?.(item.appId);
+                    }
+                  }}
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '58px 1fr auto',
@@ -322,6 +338,16 @@ export default function Login(props: MacActions) {
                     boxShadow: '0 12px 30px rgba(0,0,0,0.18)',
                     backdropFilter: 'blur(18px)',
                     WebkitBackdropFilter: 'blur(18px)',
+                    cursor: 'pointer',
+                    transition: 'transform 0.2s ease, background 0.2s ease',
+                  }}
+                  onMouseEnter={(event) => {
+                    event.currentTarget.style.transform = 'translateY(-2px)';
+                    event.currentTarget.style.background = 'rgba(35,35,35,0.78)';
+                  }}
+                  onMouseLeave={(event) => {
+                    event.currentTarget.style.transform = 'translateY(0)';
+                    event.currentTarget.style.background = 'rgba(20,20,20,0.68)';
                   }}
                 >
                   <div

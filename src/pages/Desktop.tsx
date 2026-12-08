@@ -212,6 +212,12 @@ export default function Desktop(props: MacActions) {
         minApps,
         currentTitle: appDef.title,
       };
+
+      useEffect(() => {
+        if (!props.initialApp) return;
+        openApp(props.initialApp);
+        props.clearInitialApp?.();
+      }, [props.initialApp]);
     });
   };
 

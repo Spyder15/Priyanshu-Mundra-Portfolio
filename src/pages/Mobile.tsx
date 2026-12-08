@@ -46,6 +46,12 @@ export default function Mobile(props: MacActions) {
     setActiveApp(id);
   };
 
+  useEffect(() => {
+    if (!props.initialApp) return;
+    openApp(props.initialApp);
+    props.clearInitialApp?.();
+  }, [props.initialApp]);
+
   const closeApp = () => {
     setActiveApp(null);
   };
