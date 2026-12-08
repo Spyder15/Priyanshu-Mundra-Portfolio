@@ -66,7 +66,7 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
           </div>
           <div className="availability-note">
             <span aria-hidden="true" />
-            AI &amp; backend engineer · Available for work
+            AI engineer · Backend systems · Available for work
           </div>
         </div>
 
