@@ -42,6 +42,14 @@ export default function Login(props: MacActions) {
     pointerStartY.current = event.clientY;
   };
 
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
+    const startY = pointerStartY.current;
+    if (startY !== null && startY - event.clientY > 35) {
+      pointerStartY.current = null;
+      unlockDirectly();
+    }
+  };
+
   const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>): void => {
     const target = event.target as HTMLElement;
     if (target.closest("[data-lock-card]")) {
@@ -57,6 +65,17 @@ export default function Login(props: MacActions) {
   const handleWheel = (event: React.WheelEvent<HTMLDivElement>): void => {
     if (event.deltaY < -20) unlockDirectly();
   };
+
+  useEffect(() => {
+    if (isloginOpen) return;
+
+    const handleGlobalWheel = (event: WheelEvent): void => {
+      if (event.deltaY < -8) unlockDirectly();
+    };
+
+    window.addEventListener("wheel", handleGlobalWheel, { passive: true });
+    return () => window.removeEventListener("wheel", handleGlobalWheel);
+  }, [isloginOpen]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -279,6 +298,7 @@ export default function Login(props: MacActions) {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             onPointerDown={handlePointerStart}
+            onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
             onWheel={handleWheel}
             style={{ touchAction: 'none', userSelect: 'none' }}
