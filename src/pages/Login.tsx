@@ -62,12 +62,123 @@ export default function Login(props: MacActions) {
             onKeyDown={keyPress}
           >
             <motion.div
-              className="inline-block w-auto relative top-1/2"
-              style={{ marginTop: '-160px' }}
+              className="inline-block relative"
+              style={{
+                width: 'min(720px, calc(100vw - 32px))',
+                maxHeight: 'calc(100vh - 48px)',
+                overflowY: 'auto',
+                padding: 'clamp(24px, 5vh, 60px) 0',
+              }}
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
             >
+              <div
+                style={{
+                  display: 'grid',
+                  gap: '12px',
+                  marginBottom: '28px',
+                  textAlign: 'left',
+                }}
+              >
+                {[
+                  {
+                    icon: 'i-ph:user-circle',
+                    label: 'MEET PRIYANSHU',
+                    title: 'A little introduction.',
+                    description: 'Full Stack & AI Engineer building practical products and intelligent systems.',
+                  },
+                  {
+                    icon: 'i-ph:folder-open',
+                    label: 'SELECTED WORK',
+                    title: 'Projects worth exploring.',
+                    description: 'Browse Priyanshu projects, GitHub work, and experiments through the portfolio.',
+                  },
+                  {
+                    icon: 'i-ph:envelope-simple',
+                    label: 'CONTACT',
+                    title: 'Let’s build something meaningful.',
+                    description: 'Find the resume, GitHub, LinkedIn, and Spotify links inside.',
+                  },
+                ].map((item, index) => (
+                  <motion.div
+                    key={item.label}
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: '58px 1fr auto',
+                      alignItems: 'center',
+                      gap: '18px',
+                      padding: '18px 22px',
+                      borderRadius: '20px',
+                      background: 'rgba(20,20,20,0.68)',
+                      border: '1px solid rgba(255,255,255,0.28)',
+                      boxShadow: '0 12px 30px rgba(0,0,0,0.18)',
+                      backdropFilter: 'blur(18px)',
+                      WebkitBackdropFilter: 'blur(18px)',
+                    }}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.18 + index * 0.1, duration: 0.4 }}
+                  >
+                    <div
+                      style={{
+                        width: '50px',
+                        height: '50px',
+                        display: 'grid',
+                        placeItems: 'center',
+                        borderRadius: '15px',
+                        background: 'rgba(255,255,255,0.1)',
+                        border: '1px solid rgba(255,255,255,0.12)',
+                      }}
+                    >
+                      <span className={`${item.icon} text-white text-2xl`} />
+                    </div>
+                    <div>
+                      <div
+                        style={{
+                          color: 'rgba(255,255,255,0.62)',
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          letterSpacing: '0.8px',
+                        }}
+                      >
+                        {item.label}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: '5px',
+                          color: 'white',
+                          fontSize: 'clamp(16px, 2vw, 21px)',
+                          fontWeight: 700,
+                        }}
+                      >
+                        {item.title}
+                      </div>
+                      <div
+                        style={{
+                          marginTop: '3px',
+                          color: 'rgba(255,255,255,0.65)',
+                          fontSize: 'clamp(12px, 1.5vw, 15px)',
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {item.description}
+                      </div>
+                    </div>
+                    <span
+                      style={{
+                        alignSelf: 'start',
+                        color: 'rgba(255,255,255,0.58)',
+                        fontSize: '12px',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      now
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+
               {/* Avatar with ring */}
               <div
                 style={{
@@ -154,7 +265,7 @@ export default function Login(props: MacActions) {
               {/* Touch ID hint */}
               <motion.div
                 style={{
-                  marginTop: '16px',
+                  marginTop: '12px',
                   fontSize: '11px',
                   color: 'rgba(255,255,255,0.5)',
                   letterSpacing: '0.2px',
