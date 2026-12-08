@@ -15,7 +15,7 @@ interface AppEntry {
 const PROJECTS: AppEntry[] = [
   {
     id: "macos-portfolio",
-    name: "macOS Portfolio",
+    name: "Priyanshu Portfolio",
     subtitle: "Web OS Experience.",
     category: "Portfolio",
     icon: "img/icons/mac-icon.png",

@@ -55,7 +55,7 @@ const INITIAL_NOTES: Note[] = [
   {
     id: "6",
     title: "Project Ideas",
-    body: "1. Portfolio macOS 26 upgrade\n2. Terminal redesign\n3. Finder column view",
+    body: "1. Portfolio workspace upgrade\n2. Terminal redesign\n3. Finder column view",
     date: "Yesterday",
     dateISO: "2025-09-10",
     color: "#34C759",
