@@ -12,6 +12,7 @@ export default function Login(props: MacActions) {
   const [period, setPeriod] = useState(moment().format("A"));
   const [date, setDate] = useState(moment().format("dddd, MMMM D"));
   const touchStartY = useRef<number | null>(null);
+  const pointerStartY = useRef<number | null>(null);
 
   const unlockDirectly = (): void => {
     props.setLogin(true);
@@ -34,6 +35,27 @@ export default function Login(props: MacActions) {
 
     const endY = event.changedTouches[0]?.clientY ?? startY;
     if (startY - endY > 50) unlockDirectly();
+  };
+
+  const handlePointerStart = (event: React.PointerEvent<HTMLDivElement>): void => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    pointerStartY.current = event.clientY;
+  };
+
+  const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>): void => {
+    const target = event.target as HTMLElement;
+    if (target.closest("[data-lock-card]")) {
+      pointerStartY.current = null;
+      return;
+    }
+
+    const startY = pointerStartY.current;
+    pointerStartY.current = null;
+    if (startY !== null && startY - event.clientY > 50) unlockDirectly();
+  };
+
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>): void => {
+    if (event.deltaY < -20) unlockDirectly();
   };
 
   useEffect(() => {
@@ -256,6 +278,10 @@ export default function Login(props: MacActions) {
             className="size-full flex flex-col justify-between items-center relative"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
+            onPointerDown={handlePointerStart}
+            onPointerUp={handlePointerEnd}
+            onWheel={handleWheel}
+            style={{ touchAction: 'none', userSelect: 'none' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
