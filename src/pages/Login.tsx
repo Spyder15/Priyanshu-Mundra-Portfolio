@@ -11,6 +11,30 @@ export default function Login(props: MacActions) {
   const [time, setTime] = useState(moment().format("h:mm"));
   const [period, setPeriod] = useState(moment().format("A"));
   const [date, setDate] = useState(moment().format("dddd, MMMM D"));
+  const touchStartY = useRef<number | null>(null);
+
+  const unlockDirectly = (): void => {
+    props.setLogin(true);
+  };
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>): void => {
+    touchStartY.current = event.touches[0]?.clientY ?? null;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>): void => {
+    const target = event.target as HTMLElement;
+    if (target.closest("[data-lock-card]")) {
+      touchStartY.current = null;
+      return;
+    }
+
+    const startY = touchStartY.current;
+    touchStartY.current = null;
+    if (startY === null) return;
+
+    const endY = event.changedTouches[0]?.clientY ?? startY;
+    if (startY - endY > 50) unlockDirectly();
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -38,7 +62,7 @@ export default function Login(props: MacActions) {
       style={{
         background: `linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.52)), url(${user.avatar}) center/cover no-repeat`,
       }}
-      onClick={() => !isloginOpen && setIsLoginOpen(true)}
+      onClick={() => !isloginOpen && unlockDirectly()}
     >
       <AnimatePresence mode="wait">
         {isloginOpen ? (
@@ -230,6 +254,8 @@ export default function Login(props: MacActions) {
           <motion.div
             key="lock-screen"
             className="size-full flex flex-col justify-between items-center relative"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
@@ -311,6 +337,7 @@ export default function Login(props: MacActions) {
               ].map((item) => (
                 <div
                   key={item.label}
+                  data-lock-card="true"
                   role="button"
                   tabIndex={0}
                   onClick={(event) => {
@@ -379,7 +406,7 @@ export default function Login(props: MacActions) {
               ))}
             </motion.div>
 
-            {/* Click to unlock hint */}
+            {/* Swipe to unlock hint */}
             <motion.div
               style={{
                 paddingBottom: '48px',
@@ -390,15 +417,22 @@ export default function Login(props: MacActions) {
             >
               <div
                 style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '8px',
                   fontSize: '13px',
-                  fontWeight: 300,
-                  color: 'rgba(255,255,255,0.6)',
+                  fontWeight: 600,
+                  color: 'rgba(255,255,255,0.78)',
                   letterSpacing: '0.5px',
                   animation: 'subtlePulse 3s ease-in-out infinite',
                   cursor: 'pointer',
                 }}
+                onClick={unlockDirectly}
               >
-                Click anywhere to unlock
+                <span className="i-ph:caret-up text-xl" aria-hidden="true" />
+                <span style={{ fontSize: '16px' }}>Swipe up to unlock</span>
+                <span style={{ fontWeight: 400, color: 'rgba(255,255,255,0.6)' }}>or click to enter</span>
               </div>
             </motion.div>
           </motion.div>
