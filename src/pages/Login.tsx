@@ -7,9 +7,6 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function Login(props: MacActions) {
   const [password, setPassword] = useState("");
   const [sign, setSign] = useState("Press enter to login");
-  const dark = useStore((state) => state.dark);
-  const getWallpaper = useStore((state) => state.getWallpaper);
-  const activeWallpaper = getWallpaper();
   const [isloginOpen, setIsLoginOpen] = useState(false);
   const [time, setTime] = useState(moment().format("h:mm"));
   const [period, setPeriod] = useState(moment().format("A"));
@@ -39,9 +36,7 @@ export default function Login(props: MacActions) {
     <div
       className="size-full login text-center relative overflow-hidden"
       style={{
-        background: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url(${
-          dark ? activeWallpaper.night : activeWallpaper.day
-        }) center/cover no-repeat`,
+        background: `linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.52)), url(${user.avatar}) center/cover no-repeat`,
       }}
       onClick={() => !isloginOpen && setIsLoginOpen(true)}
     >
@@ -54,6 +49,9 @@ export default function Login(props: MacActions) {
               backgroundColor: 'rgba(0,0,0,0.22)',
               backdropFilter: 'blur(60px) saturate(200%)',
               WebkitBackdropFilter: 'blur(60px) saturate(200%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
